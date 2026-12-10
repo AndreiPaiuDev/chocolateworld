@@ -5,88 +5,135 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 
     <!-- Link SwiperJS CSS -->
-    <link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
-/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
     <link rel="stylesheet" href="./styles/styles.css">
     <title>Chocolate World</title>
 </head>
 <body>
     <header id="header">
         <div class="container-nav">
-            <div class="logo">
+            <a href="#home" class="logo" aria-label="Chocolate World home">
                 chocolate <span>world</span>
-                <svg class="logo-icon" width="24" height="24">
+                <svg class="logo-icon" width="24" height="24" aria-hidden="true">
                     <use href="./images/symbol-defs.svg#icon-chocolate"></use>
                 </svg>
-            </div>
-            
-            <nav class="main-nav">
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
                 <ul>
-                    <li id="#home" class="nav-item">Home</li>
-                    <li id="#howismade" class="nav-item">How it's made?</li>
-                    <li id="#ourproducts" class="nav-item">Our products</li>
-                    <li id="#bestsellers" class="nav-item">Top sellers</li>
-                    <li id="#reviews" class="nav-item">Chocolate is loved</li>
+                    <li><a href="#home" class="nav-item">Home</a></li>
+                    <li><a href="#howismade" class="nav-item">How it's made?</a></li>
+                    <li><a href="#ourproducts" class="nav-item">Our products</a></li>
+                    <li><a href="#bestsellers" class="nav-item">Top sellers</a></li>
+                    <li><a href="#reviews" class="nav-item">Chocolate is loved</a></li>
                 </ul>
             </nav>
+
             <div class="social-nav">
                 <ul>
                     <li>
-                        <svg class="logo-icon-nav" width="24" height="24">
-                            <use href="./images/symbol-defs2.svg#icon-instagram_icon"></use>
-                        </svg>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                            <svg class="logo-icon-nav" width="24" height="24" aria-hidden="true">
+                                <use href="./images/symbol-defs2.svg#icon-instagram_icon"></use>
+                            </svg>
+                        </a>
                     </li>
-                    
                     <li>
-                        <svg class="logo-icon-nav" width="24" height="24">
-                            <use href="./images/symbol-defs2.svg#icon-twitter_icon"></use>
-                        </svg>
+                        <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                            <svg class="logo-icon-nav" width="24" height="24" aria-hidden="true">
+                                <use href="./images/symbol-defs2.svg#icon-twitter_icon"></use>
+                            </svg>
+                        </a>
                     </li>
                 </ul>
             </div>
+
+            <!-- Burger button (mobile & tablet) -->
+            <button class="burger-btn" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <!-- Mobile / tablet menu -->
+        <div class="menu-backdrop" data-menu-close></div>
+        <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+            <button class="menu-close-btn" type="button" aria-label="Close menu" data-menu-close>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="mobile-nav" aria-label="Mobile navigation">
+                <ul>
+                    <li><a href="#home" class="mobile-nav-link is-active" data-menu-close>Home</a></li>
+                    <li><a href="#howismade" class="mobile-nav-link" data-menu-close>How it's made?</a></li>
+                    <li><a href="#ourproducts" class="mobile-nav-link" data-menu-close>Our products</a></li>
+                    <li><a href="#bestsellers" class="mobile-nav-link" data-menu-close>Top sellers</a></li>
+                    <li><a href="#reviews" class="mobile-nav-link" data-menu-close>Chocolate is loved</a></li>
+                </ul>
+            </nav>
+
+            <ul class="mobile-social">
+                <li>
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <svg class="logo-icon-footer" width="24" height="24" aria-hidden="true">
+                            <use href="./images/symbol-defs2.svg#icon-instagram_icon"></use>
+                        </svg>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                        <svg class="logo-icon-footer" width="24" height="24" aria-hidden="true">
+                            <use href="./images/symbol-defs2.svg#icon-twitter_icon"></use>
+                        </svg>
+                    </a>
+                </li>
+            </ul>
         </div>
     </header>
+
     <main>
         <!-- Hero Section -->
         <section id="home" class="hero-section">
             <div class="hero">
                 <div class="hero-info">
-                    <h1>Treat yourself or a loved one to </br>our finest ingredients for a moment </br>of pure delight!</h1>
-                    <div class="hero-btn">
-                        <button class="btn">Buy now</button>
-                        <button class="btn2">How it's made</button>
-                        <!-- <div class="hero-scroll">
-                            <p>scroll down</p>
-                            <svg class="logo-icon" width="38" height="38">
+                    <h1>Treat yourself or a loved one to <br class="br-tablet-up">our finest ingredients for a moment <br class="br-tablet-up">of pure delight!</h1>
+                    <div class="hero-actions">
+                        <div class="hero-btn">
+                            <a href="#ourproducts" class="btn">Buy now</a>
+                            <a href="#howismade" class="btn2">How it's made</a>
+                        </div>
+                        <a href="#benefits" class="hero-scroll">
+                            <span>scroll down</span>
+                            <svg width="32" height="32" aria-hidden="true">
                                 <use href="./images/symbol-defs.svg#icon-down"></use>
                             </svg>
-                        </div> -->
+                        </a>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Benefits Section -->
-        <section class="benefits">
+        <section id="benefits" class="benefits">
             <div class="benefits-container">
                 <div class="benefits-wrapper">
                     <div class="benefits-card">
                         <div class="icon-box">
-                            <svg class="benefits-icon" width="32" height="32">
+                            <svg class="benefits-icon" width="32" height="32" aria-hidden="true">
                                 <use href="./images/symbol-defs.svg#icon-cho"></use>
                             </svg>
                         </div>
                         <h2>Unsurpassed taste</h2>
                         <p>Crafted with the finest quality cocoa beans and a dedication to perfection, each bite is a decadent experience that simply cannot be matched. Savor the richness and complexity of our Unsurpassed Taste and discover a new level of chocolate bliss.</p>
                     </div>
-                    <div class="benefits-card border">
+                    <div class="benefits-card">
                         <div class="icon-box">
-                            <svg class="benefits-icon" width="32" height="32">
+                            <svg class="benefits-icon" width="32" height="32" aria-hidden="true">
                                 <use href="./images/symbol-defs.svg#icon-coin"></use>
                             </svg>
                         </div>
@@ -95,7 +142,7 @@
                     </div>
                     <div class="benefits-card">
                         <div class="icon-box">
-                            <svg class="benefits-icon" width="32" height="32">
+                            <svg class="benefits-icon" width="32" height="32" aria-hidden="true">
                                 <use href="./images/symbol-defs.svg#icon-spoon"></use>
                             </svg>
                         </div>
@@ -110,280 +157,319 @@
         <section class="taste-sensation section">
             <div class="container">
                 <div class="taste-info">
-                    <h1 class="title">IT ALL ADDS UP TO ONE </br>EXCEPTIONAL <span>TASTE</span> SENSATION</h1>
+                    <h2 class="title">IT ALL ADDS UP TO ONE <br>EXCEPTIONAL <span>TASTE</span> SENSATION</h2>
                     <p>At Simply Chocolate, we believe that the secret to exceptional chocolate is in the details. From the sourcing of the finest ingredients to the careful crafting of each individual piece, every step of our process adds up to one exceptional taste sensation.</p>
                 </div>
-                
+
                 <div class="taste-cards">
-                    <div id="card1" class="taste-card">
-                        <img src="./images/choco-milk.png" alt="milk chocolate">
-                        <h3>Milk chocolate</h3>
+                    <div id="card1" class="taste-card" tabindex="0">
+                        <div class="taste-card-inner">
+                            <div class="taste-card-front">
+                                <img src="./images/choco-milk.png" alt="Milk chocolate" width="206" height="160">
+                                <h3>Milk chocolate</h3>
+                            </div>
+                            <div class="taste-card-back">
+                                <h3>Milk chocolate</h3>
+                                <div class="tags">
+                                    <span class="tag tag-accent">chocolate</span>
+                                    <span class="tag">the benefits</span>
+                                </div>
+                                <p>Milk chocolate is a solid chocolate confectionery containing cocoa, sugar and milk. It is the most consumed type of chocolate. Chocolate was originally sold and consumed as a beverage in pre-Columbian times. Although four-fifths of all milk chocolate is sold in the United States and Europe.</p>
+                            </div>
+                        </div>
                     </div>
-                    <div id="card2" class="taste-card ">
-                        <img src="./images/milk.png" alt="milk chocolate">
-                        <h3>milk</h3>
+
+                    <div id="card2" class="taste-card" tabindex="0">
+                        <div class="taste-card-inner">
+                            <div class="taste-card-front">
+                                <img src="./images/milk.png" alt="Bottle of milk" width="206" height="160">
+                                <h3>Milk</h3>
+                            </div>
+                            <div class="taste-card-back">
+                                <h3>Milk</h3>
+                                <div class="tags">
+                                    <span class="tag tag-accent">milk</span>
+                                    <span class="tag">the benefits</span>
+                                </div>
+                                <p>Milk is a white liquid food produced by the mammary glands of mammals. It is the primary source of nutrition for young mammals (including breastfed human infants) before they are able to digest solid food. Early-lactation milk, which is called colostrum, contains antibodies that strengthen the immune system.</p>
+                            </div>
+                        </div>
                     </div>
-                    <div id="card3" class="taste-card">
-                        <img src="./images/nuts.png" alt="nuts chocolate">
-                        <h3>nuts</h3>
+
+                    <div id="card3" class="taste-card" tabindex="0">
+                        <div class="taste-card-inner">
+                            <div class="taste-card-front">
+                                <img src="./images/nuts.png" alt="Hazelnuts" width="206" height="160">
+                                <h3>Nuts</h3>
+                            </div>
+                            <div class="taste-card-back">
+                                <h3>Nuts</h3>
+                                <div class="tags">
+                                    <span class="tag tag-accent">nuts</span>
+                                    <span class="tag">the benefits</span>
+                                </div>
+                                <p>Almonds, pistachios, and walnuts are some types of nuts that contain healthy nutrients. When eaten as a part of a nutrient-dense diet, these nuts may offer benefits such as reducing your risk of heart disease. They're a good source of fiber, healthy fats, and plant protein. Plus, they're great on their own.</p>
+                            </div>
+                        </div>
                     </div>
-                    <div id="card4" class="taste-card">
-                        <img src="./images/semi-sweet.png" alt="semi-sweet chocolate">
-                        <h3>semi-sweet chocolate</h3>
+
+                    <div id="card4" class="taste-card" tabindex="0">
+                        <div class="taste-card-inner">
+                            <div class="taste-card-front">
+                                <img src="./images/semi-sweet.png" alt="Semi-sweet chocolate chips" width="206" height="160">
+                                <h3>Semi - sweet chocolate</h3>
+                            </div>
+                            <div class="taste-card-back">
+                                <h3>Semi - sweet chocolate</h3>
+                                <div class="tags">
+                                    <span class="tag tag-accent">sweet chocolate</span>
+                                    <span class="tag">the benefits</span>
+                                </div>
+                                <p>Semi-sweet chocolate has a cocoa solid content of 35 to 65%. One of the best ways to gain an understanding of this type of chocolate is to compare it to a different type of chocolate. Semisweet is darker than milk chocolate. In a taste comparison, it has a slightly bitter taste whereas milk chocolate is sweeter.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- How is made Section -->
-         <section id="howismade" class="how-is-made section">
+        <!-- How it's made Section -->
+        <section id="howismade" class="how-is-made section">
             <div class="container">
-                <h1 class="title">How is <span>made</span>?</h1>
+                <h2 class="title">How it's <span>made</span>?</h2>
                 <div class="how-is-made-info">
-                    <video class="responsive-video" controls>
-                        <source src="/video/howismade.mp4" type="video/mp4">
+                    <video class="responsive-video" controls preload="metadata" playsinline>
+                        <source src="./video/howismade.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
 
                     <div class="recipe-info">
-                        <h2 class="recipe-title">Try  our chocolates today and discover the perfect balance of flavor</h2>
+                        <h3 class="recipe-title">Try our chocolates today and discover the perfect balance of flavor</h3>
                         <ul class="recipe">
                             <li class="recipe-list">Heat the milk in a saucepan without bringing it to a boil. Add sugar and cocoa powder.</li>
                             <li class="recipe-list">At the same time, prepare a water bath. Melt the butter on it.</li>
-                            <li class="recipe-list">"Mix" the milk mixt class="recipe-list"ure and already liquid butter. Mix thoroughly with a silicone spatula so that the mass becomes uniform and silky.</li>
+                            <li class="recipe-list">"Mix" the milk mixture and already liquid butter. Mix thoroughly with a silicone spatula so that the mass becomes uniform and silky.</li>
                             <li class="recipe-list">Heat the mixture over low heat, letting it barely boil.</li>
                             <li class="recipe-list">Pour the chocolate into special containers (can be replaced with ice molds). Allow to cool and harden.</li>
                         </ul>
                     </div>
                 </div>
             </div>
+        </section>
 
-         </section>
-         
-
-         <!-- Our products Section -->
-         <section id="ourproducts" class="our-products section">
+        <!-- Our products Section -->
+        <section id="ourproducts" class="our-products section">
             <div class="container">
-                <h1 class="title">our <span>products</span>?</h1>
-                <div class="swiper">
+                <h2 class="title">our <span>products</span></h2>
+                <div class="swiper products-swiper">
                     <div class="products-list swiper-wrapper">
                         <div class="product-card swiper-slide">
-                            <img src="./images/product1.png" alt="Orange chocolate" width="230px" height="201px">
-                            <div class="prod-title">Orange</div>
-                            <div class="prod-info">Dark chocolate</div>
-                            <button class="buy-product">45 £</button>
+                            <img src="./images/product1.png" alt="Orange chocolate" width="230" height="201">
+                            <h3 class="prod-title">Orange</h3>
+                            <p class="prod-info">Dark chocolate</p>
+                            <button class="buy-product" type="button">45 £</button>
                         </div>
 
                         <div class="product-card swiper-slide">
-                            <img src="./images/product2.png" alt="Apple & Cranberry chocolate" width="230px" height="201px">
-                            <div class="prod-title">APPLE&CRANBERRY</div>
-                            <div class="prod-info">Milk chocolate</div>
-                            <button class="buy-product">50 £</button>
+                            <img src="./images/product2.png" alt="Apple & Cranberry chocolate" width="230" height="201">
+                            <h3 class="prod-title">Apple&amp;Cranberry</h3>
+                            <p class="prod-info">Milk chocolate</p>
+                            <button class="buy-product" type="button">50 £</button>
                         </div>
 
                         <div class="product-card swiper-slide">
-                            <img src="./images/product3.png" alt="Lime & Sea salt chocolate" width="230px" height="201px">
-                            <div class="prod-title">lime&sea salt</div>
-                            <div class="prod-info">Dark chocolate</div>
-                            <button class="buy-product">66 £</button>
+                            <img src="./images/product3.png" alt="Lime & Sea salt chocolate" width="230" height="201">
+                            <h3 class="prod-title">Lime&amp;Sea salt</h3>
+                            <p class="prod-info">Dark chocolate</p>
+                            <button class="buy-product" type="button">66 £</button>
                         </div>
 
                         <div class="product-card swiper-slide">
-                            <img src="./images/product4.png" alt="Pineapple chocolate" width="230px" height="201px">
-                            <div class="prod-title">pineapple</div>
-                            <div class="prod-info">Dark chocolate</div>
-                            <button class="buy-product">54 £</button>
+                            <img src="./images/product4.png" alt="Pineapple chocolate" width="230" height="201">
+                            <h3 class="prod-title">Pineapple</h3>
+                            <p class="prod-info">Dark chocolate</p>
+                            <button class="buy-product" type="button">54 £</button>
                         </div>
 
                         <div class="product-card swiper-slide">
-                            <img src="./images/product5.png" alt="Classic chocolate" width="230px" height="201px">
-                            <div class="prod-title">Classic</div>
-                            <div class="prod-info">Milk chocolate</div>
-                            <button class="buy-product">45 £</button>
+                            <img src="./images/product5.png" alt="Classic milk chocolate" width="230" height="201">
+                            <h3 class="prod-title">Classic</h3>
+                            <p class="prod-info">Milk chocolate</p>
+                            <button class="buy-product" type="button">45 £</button>
                         </div>
 
                         <div class="product-card swiper-slide">
-                            <img src="./images/product6.png" alt="Honey chocolate" width="230px" height="201px">
-                            <div class="prod-title">honey</div>
-                            <div class="prod-info">Milk chocolate</div>
-                            <button class="buy-product">50 £</button>
+                            <img src="./images/product6.png" alt="Honey chocolate" width="230" height="201">
+                            <h3 class="prod-title">Honey</h3>
+                            <p class="prod-info">Milk chocolate</p>
+                            <button class="buy-product" type="button">50 £</button>
                         </div>
 
                         <div class="product-card swiper-slide">
-                            <img src="./images/product7.png" alt="Roasted fruits chocolate" width="230px" height="201px">
-                            <div class="prod-title">Roasted fruits</div>
-                            <div class="prod-info">Dark chocolate</div>
-                            <button class="buy-product">66 £</button>
+                            <img src="./images/product7.png" alt="Roasted fruits chocolate" width="230" height="201">
+                            <h3 class="prod-title">Roasted fruits</h3>
+                            <p class="prod-info">Dark chocolate</p>
+                            <button class="buy-product" type="button">66 £</button>
                         </div>
 
                         <div class="product-card swiper-slide">
-                            <img src="./images/product8.png" alt="Classic white chocolate" width="230px" height="201px">
-                            <div class="prod-title">Classic</div>
-                            <div class="prod-info">White chocolate</div>
-                            <button class="buy-product">54 £</button>
+                            <img src="./images/product8.png" alt="Classic white chocolate" width="230" height="201">
+                            <h3 class="prod-title">Classic</h3>
+                            <p class="prod-info">White chocolate</p>
+                            <button class="buy-product" type="button">54 £</button>
                         </div>
                     </div>
 
-                    <div class="swiper-pagination product"></div>
+                    <div class="swiper-pagination products-pagination"></div>
                 </div>
-
             </div>
-                
-            
         </section>
 
         <!-- Top Sellers -->
         <section id="bestsellers" class="section">
             <div class="container">
-                <h1 class="title"> <span>top</span> sellers</h1>
+                <h2 class="title"><span>top</span> sellers</h2>
                 <div class="top-sellers">
                     <div class="img-top-seller">
-                        <img src="./images/top1.png" alt="Top seller chocolate">
+                        <img src="./images/top1.png" alt="Top seller chocolate" width="368" height="464">
                     </div>
-
                     <div class="img-top-seller">
-                        <img src="./images/top2.png" alt="Top seller chocolate">
+                        <img src="./images/top2.png" alt="Top seller chocolate" width="368" height="464">
                     </div>
-
                     <div class="img-top-seller">
-                        <img src="./images/top3.png" alt="Top seller chocolate">
+                        <img src="./images/top3.png" alt="Top seller chocolate" width="368" height="464">
                     </div>
                 </div>
                 <div class="top-seller-info">
                     <p>Crazy enough chocolate originates from a bean just like the coffee bean called Cacao. Cacao has been around for thousands of years and was first discovered by the Native American tribe called the Mayans.</p>
-                    <button class="btn">Buy now</button>
+                    <a href="#ourproducts" class="btn">Buy now</a>
                 </div>
             </div>
         </section>
 
         <!-- Chocolate is loved -->
-            <section id="reviews" class="section">
-                <div class="container">
-                    <h1 class="title"> <span>chocolate</span> is loved</h1>
-                    <div class="chocolate-review">
-                        <div class="review-container swiperReview">
-                            <div class="chocolate-review-list swiper-wrapper">
-
-                                <div class="chocolate-review-card swiper-slide" role="group" aria-label="1 / 6">
-                                    <div class="reviewer">
-                                        <img src="./images/customer01.jpg" alt="Reviewer">
-                                        <h3>Benjamin Whitehead</h3>
-                                        <p class="review">"I love this chocolate bar. Perfect combination of light crispy wafer, covered in a thin layer chocolate."</p>
-                                    </div>
-                                </div>
-
-                                <div class="chocolate-review-card swiper-slide" role="group" aria-label="2 / 6">
-                                    <div class="reviewer">
-                                        <img src="./images/customer02.jpg" alt="Reviewer">
-                                        <h3>Nora Cardenas</h3>
-                                        <p class="review">"This chocolate confection is a delight! A delight! The wafer is light and crisp, the hazelnut cream is smooth, and the chocolate is good."</p>
-                                    </div>
-                                    
-                                </div>
-
-                                <div class="chocolate-review-card swiper-slide" role="group" aria-label="3 / 6">
-                                    <div class="reviewer">
-                                        <img src="./images/customer03.jpg" alt="Reviewer">
-                                        <h3>Pedro Salinas</h3>
-                                        <p class="review">" Chocolate is a family favorite treat. Love the delicious smooth chocolate and the creaminess inside. The wafer is soft but crunchy."</p>
-                                    </div>
-                                    
-                                </div>
-
-                                <div class="chocolate-review-card swiper-slide" role="group" aria-label="4 / 6">
-                                    <div class="reviewer">
-                                        <img src="./images/customer04.jpg" alt="Reviewer">
-                                        <h3>Teddy Tate</h3>
-                                        <p class="review">"I love Chocolate World because they offer a wide selection of high-quality chocolate at an affordable price. The taste is simply unbeatable and I can't get enough!"</p>
-                                    </div>
-                                    
-                                </div>
-                                
-                                <div class="chocolate-review-card swiper-slide" role="group" aria-label="5 / 6">
-                                    <div class="reviewer">
-                                        <img src="./images/customer05.jpg" alt="Reviewer">
-                                        <h3>Vickie Potter</h3>
-                                        <p class="review">"I love Chocolate World because they offer a wide selection of high-quality chocolate at an affordable price. The taste is simply unbeatable and I can't get enough!"</p>
-                                    </div>
-                                    
-                                </div>
-
-                                <div class="chocolate-review-card swiper-slide" role="group" aria-label="6 / 6">
-                                    <div class="reviewer">
-                                        <img src="./images/customer06.jpg" alt="Reviewer">
-                                        <h3>Bridgette Hardin</h3>
-                                        <p class="review">"I love Chocolate World because they offer a wide selection of high-quality chocolate at an affordable price. The taste is simply unbeatable and I can't get enough!"</p>
-                                    </div>
-                                    
+        <section id="reviews" class="section">
+            <div class="container">
+                <h2 class="title"><span>chocolate</span> is loved</h2>
+                <div class="chocolate-review">
+                    <div class="swiper reviews-swiper">
+                        <div class="chocolate-review-list swiper-wrapper">
+                            <div class="chocolate-review-card swiper-slide">
+                                <div class="reviewer">
+                                    <img src="./images/customer01.jpg" alt="Benjamin Whitehead" width="80" height="80" loading="lazy">
+                                    <h3>Benjamin Whitehead</h3>
+                                    <p class="review">"I love this chocolate bar. Perfect combination of light crispy wafer, covered in a thin layer chocolate."</p>
                                 </div>
                             </div>
 
-                            <div class="review-pagination swiper-pagination review"></div>
+                            <div class="chocolate-review-card swiper-slide">
+                                <div class="reviewer">
+                                    <img src="./images/customer02.jpg" alt="Nora Cardenas" width="80" height="80" loading="lazy">
+                                    <h3>Nora Cardenas</h3>
+                                    <p class="review">"This chocolate confection is a delight! A delight! The wafer is light and crisp, the hazelnut cream is smooth, and the chocolate is good."</p>
+                                </div>
+                            </div>
 
+                            <div class="chocolate-review-card swiper-slide">
+                                <div class="reviewer">
+                                    <img src="./images/customer03.jpg" alt="Pedro Salinas" width="80" height="80" loading="lazy">
+                                    <h3>Pedro Salinas</h3>
+                                    <p class="review">"Chocolate is a family favorite treat. Love the delicious smooth chocolate and the creaminess inside. The wafer is soft but crunchy."</p>
+                                </div>
+                            </div>
+
+                            <div class="chocolate-review-card swiper-slide">
+                                <div class="reviewer">
+                                    <img src="./images/customer04.jpg" alt="Teddy Tate" width="80" height="80" loading="lazy">
+                                    <h3>Teddy Tate</h3>
+                                    <p class="review">"I love Chocolate World because they offer a wide selection of high-quality chocolate at an affordable price. The taste is simply unbeatable and I can't get enough!"</p>
+                                </div>
+                            </div>
+
+                            <div class="chocolate-review-card swiper-slide">
+                                <div class="reviewer">
+                                    <img src="./images/customer05.jpg" alt="Vickie Potter" width="80" height="80" loading="lazy">
+                                    <h3>Vickie Potter</h3>
+                                    <p class="review">"I love Chocolate World because they offer a wide selection of high-quality chocolate at an affordable price. The taste is simply unbeatable and I can't get enough!"</p>
+                                </div>
+                            </div>
+
+                            <div class="chocolate-review-card swiper-slide">
+                                <div class="reviewer">
+                                    <img src="./images/customer06.jpg" alt="Bridgette Hardin" width="80" height="80" loading="lazy">
+                                    <h3>Bridgette Hardin</h3>
+                                    <p class="review">"I love Chocolate World because they offer a wide selection of high-quality chocolate at an affordable price. The taste is simply unbeatable and I can't get enough!"</p>
+                                </div>
+                            </div>
                         </div>
 
-                        <div class="review-btn">
-                            <button class="btn3">Leave a review</button>
-                        </div>
-                </div>
-            </section>
+                        <div class="swiper-pagination reviews-pagination"></div>
+                    </div>
 
-        <!-- Explore Section -->
-        <section class="section">
-            <div class="container explore-section">
-                <div class="explore-container">
-                    <h1>exPLORE OUR NEW CHOCOLATE FIRST</h1>
-                    <p>From the velvety texture to the rich and complex flavor, our New Chocolate is a true indulgence that will leave you craving more. Made with only the finest ingredients and handcrafted with the utmost care, each piece is a work of art that is sure to please.</p>
-                    <br>
-                    <button class="btn">subscribe</button>
+                    <div class="review-btn">
+                        <button class="btn3" type="button">Leave a review</button>
+                    </div>
                 </div>
             </div>
         </section>
 
+        <!-- Explore Section -->
+        <section class="section">
+            <div class="explore-section">
+                <div class="explore-container">
+                    <h2>Explore our new chocolate first</h2>
+                    <p>From the velvety texture to the rich and complex flavor, our New Chocolate is a true indulgence that will leave you craving more. Made with only the finest ingredients and handcrafted with the utmost care, each piece is a work of art that is sure to please.</p>
+                    <button class="btn" type="button">subscribe</button>
+                </div>
+            </div>
+        </section>
     </main>
+
     <footer class="footer-section">
         <div class="container">
             <div class="footer-wrapper">
-                <h1 class="title-footer"><span>Chocolate</span> a delicious cure for a bad day</h1>
+                <h2 class="title-footer"><span>Chocolate</span> a delicious cure for a bad day</h2>
 
                 <div class="footer-contact-info">
                     <div class="footer-contact">
                         <h3>Contact us</h3>
-                        <a href="tel:+380 (68) 443-94-26">+380 (68) 443-94-26</a>
-                        <a href="email:order@chocolateworld.com">order@chocolateworld.com</a>
+                        <address>
+                            <a href="tel:+380684439426">+380 (68) 443-94-26</a>
+                            <a href="mailto:order@chocolateworld.com">order@chocolateworld.com</a>
+                        </address>
                     </div>
-                    <div class="social-nav">
+                    <div class="social-nav footer-social">
                         <ul>
                             <li>
-                                <svg class="logo-icon-footer" width="24" height="24">
-                                    <use href="./images/symbol-defs2.svg#icon-instagram_icon"></use>
-                                </svg>
+                                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                                    <svg class="logo-icon-footer" width="24" height="24" aria-hidden="true">
+                                        <use href="./images/symbol-defs2.svg#icon-instagram_icon"></use>
+                                    </svg>
+                                </a>
                             </li>
-                            
                             <li>
-                                <svg class="logo-icon-footer" width="24" height="24">
-                                    <use href="./images/symbol-defs2.svg#icon-twitter_icon"></use>
-                                </svg>
+                                <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                                    <svg class="logo-icon-footer" width="24" height="24" aria-hidden="true">
+                                        <use href="./images/symbol-defs2.svg#icon-twitter_icon"></use>
+                                    </svg>
+                                </a>
                             </li>
                         </ul>
+                    </div>
                 </div>
             </div>
-            
 
-        </div>
-        <div>
             <div class="footer-line"></div>
-            <nav class="footer-nav">
+            <nav class="footer-nav" aria-label="Footer navigation">
                 <ul>
-                    <li id="#home" class="nav-item">Home</li>
-                    <li id="#howismade" class="nav-item">How it's made?</li>
-                    <li id="#ourproducts" class="nav-item">Our products</li>
-                    <li id="#bestsellers" class="nav-item">Top sellers</li>
-                    <li id="#reviews" class="nav-item">Chocolate is loved</li>
+                    <li><a href="#home" class="nav-item">Home</a></li>
+                    <li><a href="#howismade" class="nav-item">How it's made?</a></li>
+                    <li><a href="#ourproducts" class="nav-item">Our products</a></li>
+                    <li><a href="#bestsellers" class="nav-item">Top sellers</a></li>
+                    <li><a href="#reviews" class="nav-item">Chocolate is loved</a></li>
                 </ul>
             </nav>
         </div>
-
     </footer>
 
     <!-- Linking SwiperJS script -->
